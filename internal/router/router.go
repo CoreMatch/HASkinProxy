@@ -15,7 +15,7 @@ import (
 //
 // Note: the WEBUI-facing surface (/customskinloader setup page) is now
 // shipped as a compile-time SDK package (see sdk/ in this repo and
-// HA-Contract sdk-package.md); no runtime route is served for it anymore.
+// MC-Contract sdk-package.md); no runtime route is served for it anymore.
 func New(csl *handler.CSLHandler, auth *handler.AuthHandler) *gin.Engine {
 	r := gin.New()
 	r.Use(gin.Logger(), gin.Recovery())

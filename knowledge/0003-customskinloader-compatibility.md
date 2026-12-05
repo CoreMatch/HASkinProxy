@@ -41,7 +41,7 @@ Yggdrasil's signed-property model onto this flat shape.
   hash); a URL scheme change upstream silently breaks hash extraction.
 - Cost: negative results are not cached; an unknown username costs two
   upstream calls on every request.
-- Constraint: the CSL wire format itself is defined externally (HA-Contract
+- Constraint: the CSL wire format itself is defined externally (MC-Contract
   `docs/references/CustomSkinAPI.md`); this service must follow it, not
   extend it ad hoc.
 
@@ -63,7 +63,7 @@ Yggdrasil's signed-property model onto this flat shape.
   origin): `main.go::announcePresence`; introduced by commit
   `1755ae81c39a9c151dc53c770dc2beea72f887cf` ("feat(csl): add csl api relay
   and update webui config").
-- External protocol reference: repo HA-Contract (@ `21c7147d`),
-  `/home/lnb/Desktop/HA/HA-Contract/docs/references/CustomSkinAPI.md` and
+- External protocol reference: repo MC-Contract (@ `21c7147d`),
+  `/home/lnb/Desktop/HA/MC-Contract/docs/references/CustomSkinAPI.md` and
   `/home/lnb/Desktop/HA/hrpauth/HASkinProxy/knowledge/0008-service-development-guide.md`
   (Architecture Flow section).

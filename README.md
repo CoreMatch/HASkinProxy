@@ -19,7 +19,7 @@ It caches profiles and texture data while integrating with Armorial service regi
 ## Learn more
 
 - [Armorial Wiki](https://wiki.mcnb.dev/) — ecosystem documentation
-- [Armorial API Contracts](https://github.com/CoreMatch/HA-Contract) — ecosystem API contracts
+- [Armorial API Contracts](https://github.com/CoreMatch/MC-Contract) — ecosystem API contracts
 - [CustomSkinLoader](https://github.com/xfl03/MCCustomSkinLoader) — compatible client project
 
 ## Limit

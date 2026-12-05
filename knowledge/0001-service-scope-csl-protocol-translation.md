@@ -38,7 +38,7 @@ next to the executable on first run (same convention as WinnerProxy).
 - Constraint: anything about *stored* textures (upload, gallery, deletion
   semantics) belongs to HASkinLib; anything about *Yggdrasil protocol*
   belongs to HRPAuth-Yggdrasil-API. This service only re-shapes and caches.
-- The external endpoint table is documented in HA-Contract
+- The external endpoint table is documented in MC-Contract
   (`/home/lnb/Desktop/HA/hrpauth/HASkinProxy/knowledge/0008-service-development-guide.md`);
   this entry records internal scope.
 
@@ -46,12 +46,13 @@ next to the executable on first run (same convention as WinnerProxy).
 
 - Route registration: `internal/router/router.go::New`.
 - Stateless design / freecache: `internal/cache/cache.go::NewCache`;
-  README claim "High Performance Caching ... freecache": `README.md:L22-L22 fp=5ce351f5 ~ - **High Performance Caching**: Uses `freecache``.
+  README claim "Cache for repeat visits": `README.md:L14-L14 fp=7f3332fe ~ - **Cache for repeat visits.** Keep profiles and textures`;
+  the earlier wording named freecache explicitly at `README.md:L22-L22 @ 4cbad26`.
 - Config auto-generation next to executable: `main.go::configPath`
   (path next to the executable), `config/config.go::LoadConfig`
   (generates a default file when missing).
 - Default listen `:2702`: `config/config.go (field: listen_addr)`.
 - Initial implementation commit: `8cc1cbb572294ad91719253fec74586f4a8c10b6`
   ("feat: implement HASkinProxy for Custom Skin API").
-- Positioning statement: `README.md:L3-L3 fp=7204b3d4 ~ A lightweight proxy service that converts **Yggd` ("converts Yggdrasil API logic into
-  the CustomSkinLoader (CSL) compatible protocol format").
+- Positioning statement: `README.md:L7-L7 fp=cd021e6e ~ Armorial Skin Proxy translates the Armorial Yggdrasil`
+  ("translates the Armorial Yggdrasil API into CustomSkinLoader-compatible responses").

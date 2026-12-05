@@ -49,12 +49,12 @@ Qualitative signals:
 - Recency: last substantive commit `main` 2026-10-04 14:22 +0800 vs
   `10426` 2026-11-03 23:50 +0800 — a full month apart, `10426` still
   active the day before this decision.
-- Contract alignment: HA-Contract
-  [xref] `/home/lnb/Desktop/HA/HA-Contract/docs/dev/HRPAuth/microservices.md:L154 @ 21c7147d`
+- Contract alignment: MC-Contract
+  [xref] `/home/lnb/Desktop/HA/MC-Contract/docs/dev/HRPAuth/microservices.md:L154 @ 21c7147d`
   removes the runtime JS SDK model that `main` still implements, and
-  [xref] `/home/lnb/Desktop/HA/HA-Contract/docs/dev/HRPAuth/microservices.md:L94 @ 21c7147d`
+  [xref] `/home/lnb/Desktop/HA/MC-Contract/docs/dev/HRPAuth/microservices.md:L94 @ 21c7147d`
   mandates the client-credentials grant that only
-  `10426` implements; HA-Contract's HASkinProxy dev doc describes the
+  `10426` implements; MC-Contract's HASkinProxy dev doc describes the
   `10426` design.
 - Deployment capability: only `10426` has the Docker build consumed by
   HA-Cupbearer's compose setup.
@@ -79,7 +79,7 @@ more actively maintained; `main` is not.
   `internal/handler/auth_handler.go`, `/auth/*` routes, SMTP/auth config —
   with the upstream user-existence check re-pointed from the removed
   `GET /api/user?email=` to the core's `POST /internal/user-exists`. The
-  `/auth/*` surface is contracted in HA-Contract `haskinproxy-business.yaml`
+  `/auth/*` surface is contracted in MC-Contract `haskinproxy-business.yaml`
   1.1.0 (drift-gated).
 - The branch name `10426` was confirmed by the author: it
   denotes the date **2026-10-04** (`10/4/26`), matching the reflog branch
@@ -102,8 +102,8 @@ more actively maintained; `main` is not.
   `a83de4d2` respectively).
 - Archive tag: `archive/main-2026-11-04` → `8a5f8f09` (pushed to origin
   before the branch deletion).
-- Contract citations: repo HA-Contract (@ `21c7147d`),
-  [xref] `/home/lnb/Desktop/HA/HA-Contract/docs/dev/HRPAuth/microservices.md:L94 @ 21c7147d`,
-  [xref] `/home/lnb/Desktop/HA/HA-Contract/docs/dev/HRPAuth/microservices.md:L154 @ 21c7147d`;
+- Contract citations: repo MC-Contract (@ `21c7147d`),
+  [xref] `/home/lnb/Desktop/HA/MC-Contract/docs/dev/HRPAuth/microservices.md:L94 @ 21c7147d`,
+  [xref] `/home/lnb/Desktop/HA/MC-Contract/docs/dev/HRPAuth/microservices.md:L154 @ 21c7147d`;
   `/home/lnb/Desktop/HA/hrpauth/HASkinProxy/knowledge/0008-service-development-guide.md`
   (describes the `10426` design).

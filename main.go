@@ -49,7 +49,7 @@ func main() {
 
 	// 2.2 Upload the compile-time SDK package to Armorial (if configured),
 	// non-blocking. The WEBUI SDK handler aggregates it into the frontend
-	// build; see HA-Contract sdk-package.md.
+	// build; see MC-Contract sdk-package.md.
 	if config.AppConfig.SDK.Enabled {
 		uploadSDKPackage(haClient)
 	}

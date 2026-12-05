@@ -102,7 +102,7 @@ page to the dashboard, delivered as a compile-time SDK package.
 - Commits: presence `cbcdecaf69c91ed227f17822278fdcd084bb2f57`,
   CSL relay `1755ae81c39a9c151dc53c770dc2beea72f887cf`, compile-time
   SDK package `6830c9c41c20928f41631c6d6d78abac5cdb53d0`.
-- Contract-side description of the SDK mechanism: repo HA-Contract
+- Contract-side description of the SDK mechanism: repo MC-Contract
   (@ `21c7147d`),
   `/home/lnb/Desktop/HA/hrpauth/HASkinProxy/knowledge/0008-service-development-guide.md`
   ("shipped as a compile-time SDK package").

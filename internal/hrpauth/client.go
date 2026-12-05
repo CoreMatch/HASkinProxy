@@ -175,7 +175,7 @@ func DecodeTextures(property model.ProfileProperty) (*model.TexturePropertyValue
 //	network err  → nil, 0, nil, err
 func (c *HAClient) DeleteTexture(profileID, textureType, authHeader string) ([]byte, int, http.Header, error) {
 	// The {uuid}/{type} placeholders are substituted after yggURL so the
-	// parameterized path stays visible to the HA-Contract consumer URL
+	// parameterized path stays visible to the MC-Contract consumer URL
 	// check; both segments are path-escaped before substitution. The
 	// local is named reqURL (not url) so it never shadows the net/url
 	// package inside its own initializer.
@@ -277,7 +277,7 @@ func (c *HAClient) CheckUserExistsByEmail(email string) (bool, error) {
 
 // PresenceScope is the scope declaration of a registered microservice.
 // A non-empty FrontendAreas makes the service visible to the frontends
-// whose areas overlap (see HA-Contract microservices.md).
+// whose areas overlap (see MC-Contract microservices.md).
 type PresenceScope struct {
 	Name          string   `json:"name"`
 	FrontendAreas []string `json:"frontend_areas"`
@@ -288,7 +288,7 @@ type PresenceScope struct {
 // HASkinProxy uses are modeled; optional contract fields (security_level,
 // interacts_with) are omitted and stay unset. The legacy sdk_url field
 // is gone: SDKs are now delivered as source packages aggregated into the
-// frontend at compile time (see HA-Contract sdk-package.md).
+// frontend at compile time (see MC-Contract sdk-package.md).
 type PresenceRequest struct {
 	Name string `json:"name"`
 	// TTLSeconds is the self-declared lifetime in seconds; <=0 or
@@ -334,7 +334,7 @@ func (c *HAClient) RegisterPresence(req PresenceRequest) error {
 
 // ErrSDKPackageConflict is returned by UploadSDKPackage when a package
 // with the same name already exists on HRPAuth (409 sdk_package_conflict).
-// Replacing requires DELETE first (see HA-Contract sdk-package.md).
+// Replacing requires DELETE first (see MC-Contract sdk-package.md).
 var ErrSDKPackageConflict = errors.New("sdk package with the same name already exists")
 
 // UploadSDKPackage uploads a compile-time SDK package archive to HRPAuth
@@ -417,7 +417,7 @@ func (c *HAClient) DeleteSDKPackage(name string) error {
 
 // RelayRule maps a public path on the main service (dest) to a
 // microservice address (source). Requests hitting dest (and sub-paths)
-// are forwarded to source + the remaining path (see HA-Contract
+// are forwarded to source + the remaining path (see MC-Contract
 // microservices.md, "Relay Rules").
 type RelayRule struct {
 	Dest   string `json:"dest"`

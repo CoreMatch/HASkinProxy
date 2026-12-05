@@ -19,7 +19,7 @@ Armorial Skin Proxy 将 Armorial Yggdrasil API 转换为 Minecraft 客户端可�
 ## 进一步了解
 
 - [Armorial Wiki](https://wiki.mcnb.dev/) — 生态文档
-- [Armorial API Contracts](https://github.com/CoreMatch/HA-Contract) — 生态 API 契约
+- [Armorial API Contracts](https://github.com/CoreMatch/MC-Contract) — 生态 API 契约
 - [CustomSkinLoader](https://github.com/xfl03/MCCustomSkinLoader) — 兼容的客户端项目
 
 ## 限制

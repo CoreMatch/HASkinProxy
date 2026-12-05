@@ -20,7 +20,7 @@ import {
  * window.__BACKEND_URL__（Armorial 注入的主服务回源地址）+ /csl/
  * （Armorial Skin Proxy 的 relay dest），与 CSL 客户端的实际访问路径一致。
  *
- * 注意：本组件被 Armorial WebUI SDK Handler 编译进 HRPAuth-Web，只能使用 HRPAuth-Web
+ * 注意：本组件被 Armorial WebUI SDK Handler 编译进 Armorial-WebUI，只能使用 Armorial-WebUI
  * 已有的依赖（React 19 / MUI 7），且不得引用 window.location 以外的
  * 运行时环境（iframe 内嵌场景由外层 Dashboard 决定）。
  */

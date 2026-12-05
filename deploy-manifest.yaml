@@ -62,6 +62,9 @@ facts:
 baremetal:
   process:
     manager: aapanel
+    # 守卫纳管（orchestration.panel_guard.enabled 时生效）：面板项目名沿用
+    # project=haskinproxy，project_exe 必须指向 <root>/current/hasp。
+    panel: {}
   install:
     # PROD-FILEREFRESH-20261107 §1：二进制在位路径 /www/wwwroot/hasp/hasp
     root: /www/wwwroot/hasp

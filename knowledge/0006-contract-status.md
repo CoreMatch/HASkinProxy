@@ -6,8 +6,8 @@ Accepted
 
 ## Context
 
-HA-Contract keeps per-service OpenAPI files under
-`/home/lnb/Desktop/HA/HA-Contract/docs/api/openapi/`
+MC-Contract keeps per-service OpenAPI files under
+`/home/lnb/Desktop/HA/MC-Contract/docs/api/openapi/`
 (`hrpauth-business.yaml`, `haskinlib-business.yaml`,
 `hrpauth-yggdrasil-business.yaml`, `matchcorearena-business.yaml`,
 `cascade-backend-v1.yaml`, `haskinproxy-business.yaml`).
@@ -18,13 +18,13 @@ HASkinProxy's external surface is covered there by
 
 1. **Current state:** HASkinProxy's external surface is documented by the
    OpenAPI contract
-   `/home/lnb/Desktop/HA/HA-Contract/docs/api/openapi/haskinproxy-business.yaml`
+   `/home/lnb/Desktop/HA/MC-Contract/docs/api/openapi/haskinproxy-business.yaml`
    (paths `/health`, `/{username}`, `/textures/{hash}`,
    `/{username}/texture/delete`), with the architecture flow and endpoint
    table in this repo's
    `/home/lnb/Desktop/HA/hrpauth/HASkinProxy/knowledge/0008-service-development-guide.md`
    and the CSL wire format in
-   `/home/lnb/Desktop/HA/HA-Contract/docs/references/CustomSkinAPI.md`.
+   `/home/lnb/Desktop/HA/MC-Contract/docs/references/CustomSkinAPI.md`.
    The delete endpoint is documented as the legacy-shaped passthrough that
    maps `profile_id`/`texture_type` from the JSON body onto the upstream
    `DELETE /texture/delete/{uuid}/{type}` route — the same mapping the
@@ -56,19 +56,20 @@ HASkinProxy's external surface is covered there by
 
 ## Evidence
 
-- Contract file and drift coverage: repo HA-Contract,
-  `/home/lnb/Desktop/HA/HA-Contract/docs/api/openapi/haskinproxy-business.yaml`
+- Contract file and drift coverage: repo MC-Contract,
+  `/home/lnb/Desktop/HA/MC-Contract/docs/api/openapi/haskinproxy-business.yaml`
   (including the legacy-shaped `POST /{username}/texture/delete` with the
   `profile_id`/`texture_type` request body), enforced by
-  `/home/lnb/Desktop/HA/HA-Contract/scripts/check-business-api-drift.sh`
+  `/home/lnb/Desktop/HA/MC-Contract/scripts/check-business-api-drift.sh`
   (routes vs yaml) and
-  `/home/lnb/Desktop/HA/HA-Contract/scripts/check-consumer-urls.sh`
+  `/home/lnb/Desktop/HA/MC-Contract/scripts/check-consumer-urls.sh`
   (upstream URLs).
-- Dev doc as the external reference: repo HA-Contract,
+- Dev doc as the external reference: repo MC-Contract,
   `/home/lnb/Desktop/HA/hrpauth/HASkinProxy/knowledge/0008-service-development-guide.md`
   (endpoint table and passthrough note);
-  this repo's README links to it at `README.md:L13-L15 fp=d4ebdb5d ~ All interface documents and development specific`.
-- README endpoint list: `README.md:L83-L88 fp=54b5ecf0 ~ Deployment facts`.
+  this repo's README links to it at `README.md:L21-L23 fp=ad260841 ~ - [Armorial Wiki](https://wiki.mcnb.dev/)`.
+- README deployment-facts section: `README.md:L83-L88 @ 4cbad26` (removed by the
+  `4feabf4` README rewrite; the manifest itself remains the source).
 - `docs/api/README.md` positioning ("OpenAPI is the source for paths and
-  response structures"): repo HA-Contract,
-  `/home/lnb/Desktop/HA/HA-Contract/docs/api/README.md`.
+  response structures"): repo MC-Contract,
+  `/home/lnb/Desktop/HA/MC-Contract/docs/api/README.md`.

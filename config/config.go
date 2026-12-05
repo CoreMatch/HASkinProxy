@@ -58,7 +58,7 @@ type AuthConfig struct {
 // proxy packs the embedded sdk/ source tree (manifest.json + React page)
 // into a tar.gz archive and uploads it to Armorial (POST
 // /services/sdk-packages); the WebUI SDK handler aggregates it into the
-// frontend build (see HA-Contract sdk-package.md). A failed upload is
+// frontend build (see MC-Contract sdk-package.md). A failed upload is
 // logged but never blocks or stops the proxy.
 type SDKConfig struct {
 	// Enabled toggles the automatic SDK package upload. Default true.
