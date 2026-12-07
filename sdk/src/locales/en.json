@@ -1,0 +1,13 @@
+{
+  "title": "CustomSkinLoader setup",
+  "generateConfig": "1. Generate the configuration file",
+  "rootLabel": "CustomSkinAPI root URL (must end with /)",
+  "copyConfig": "Copy config.json",
+  "copied": "Copied!",
+  "downloadConfig": "Download config.json",
+  "instructions": "2. Setup instructions",
+  "installMod": "Install <loader>CustomSkinLoader</loader> in your Minecraft version folder. Use the official mod or a compatible loader.",
+  "placeConfig": "Put the generated <file>config.json</file> in <directory>.minecraft/customskinloader/</directory>. Create the folder if needed.",
+  "launchGame": "Launch Minecraft and sign in. Skins and capes will load automatically from this service.",
+  "checkConnection": "If other players' skins fail to load, check that their clients can reach the root URL above."
+}

@@ -1,0 +1,13 @@
+{
+  "title": "CustomSkinLoader 接入配置",
+  "generateConfig": "1. 生成配置文件",
+  "rootLabel": "CustomSkinAPI 根地址（必须以 / 结尾）",
+  "copyConfig": "复制 config.json",
+  "copied": "已复制!",
+  "downloadConfig": "下载 config.json",
+  "instructions": "2. 使用说明",
+  "installMod": "安装 <loader>CustomSkinLoader</loader> 到你的 Minecraft 版本目录（建议使用官方或兼容的加载器）。",
+  "placeConfig": "将生成的 <file>config.json</file> 放入 <directory>.minecraft/customskinloader/</directory> 目录（没有则新建）。",
+  "launchGame": "启动游戏，登录后皮肤与披风将通过本服务自动加载。",
+  "checkConnection": "若其他玩家的皮肤加载异常，请确认其客户端可以访问上面的根地址。"
+}

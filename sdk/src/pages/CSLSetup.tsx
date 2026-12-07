@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Trans } from 'react-i18next';
 import {
   Box,
   Button,
@@ -11,6 +12,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import { useSdkTranslation } from '../hooks/useSdkTranslation';
 
 /**
  * CustomSkinLoader 接入配置页（Armorial Skin Proxy SDK 路由模块）。
@@ -27,6 +29,7 @@ import {
 const BACKEND_URL = typeof window !== 'undefined' ? window.__BACKEND_URL__ : '';
 
 export default function CSLSetup() {
+  const { t } = useSdkTranslation();
   const [root, setRoot] = useState(() => {
     const base = (BACKEND_URL || '').replace(/\/+$/, '');
     return `${base || window.location.origin}/csl/`;
@@ -54,17 +57,17 @@ export default function CSLSetup() {
   return (
     <Box sx={{ maxWidth: 720, mx: 'auto', p: 3 }}>
       <Typography variant="h5" component="h1" sx={{ mb: 2 }}>
-        CustomSkinLoader 接入配置
+        {t('title')}
       </Typography>
 
       <Card sx={{ mb: 3 }}>
         <CardContent>
           <Typography variant="h6" sx={{ mb: 1 }}>
-            1. 生成配置文件
+            {t('generateConfig')}
           </Typography>
           <TextField
             fullWidth
-            label="CustomSkinAPI 根地址（必须以 / 结尾）"
+            label={t('rootLabel')}
             value={root}
             onChange={(e) => setRoot(e.target.value)}
             sx={{ mb: 2 }}
@@ -84,10 +87,10 @@ export default function CSLSetup() {
           </Box>
           <Box sx={{ display: 'flex', gap: 1 }}>
             <Button variant="contained" onClick={handleCopy}>
-              {copied ? '已复制!' : '复制 config.json'}
+              {t(copied ? 'copied' : 'copyConfig')}
             </Button>
             <Button variant="outlined" onClick={handleDownload}>
-              下载 config.json
+              {t('downloadConfig')}
             </Button>
           </Box>
         </CardContent>
@@ -96,36 +99,43 @@ export default function CSLSetup() {
       <Card>
         <CardContent>
           <Typography variant="h6" sx={{ mb: 1 }}>
-            2. 使用说明
+            {t('instructions')}
           </Typography>
           <List dense>
             <ListItem>
               <ListItemText>
-                安装{' '}
-                <Link
-                  href="https://github.com/xfl03/MCCustomSkinLoader"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  CustomSkinLoader
-                </Link>{' '}
-                到你的 Minecraft 版本目录（建议使用官方或兼容的加载器）。
+                <Trans
+                  t={t}
+                  i18nKey="installMod"
+                  components={{
+                    loader: (
+                      <Link
+                        href="https://github.com/xfl03/MCCustomSkinLoader"
+                        target="_blank"
+                        rel="noopener"
+                      />
+                    ),
+                  }}
+                />
               </ListItemText>
             </ListItem>
             <ListItem>
               <ListItemText>
-                将生成的 <code>config.json</code> 放入{' '}
-                <code>.minecraft/customskinloader/</code> 目录（没有则新建）。
+                <Trans
+                  t={t}
+                  i18nKey="placeConfig"
+                  components={{ file: <code />, directory: <code /> }}
+                />
               </ListItemText>
             </ListItem>
             <ListItem>
               <ListItemText>
-                启动游戏，登录后皮肤与披风将通过本服务自动加载。
+                {t('launchGame')}
               </ListItemText>
             </ListItem>
             <ListItem>
               <ListItemText>
-                若其他玩家的皮肤加载异常，请确认其客户端可以访问上面的根地址。
+                {t('checkConnection')}
               </ListItemText>
             </ListItem>
           </List>
