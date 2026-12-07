@@ -72,6 +72,8 @@ baremetal:
   artifact:
     source: local_path
     local_path: build/hasp
+    local_versions:
+      "1.3.0-i18n.20261206": build/hasp-i18n-20261206/haskinproxy-linux-amd64
 
 container:
   enabled: false
