@@ -27,12 +27,13 @@ func main() {
 		log.Fatalf("Failed to load or generate config: %v", err)
 	}
 
-	// 1.5 Startup credential resolution: when the configured upstream
-	// credentials are Armorial's built-in super client, they are exchanged
-	// for this service's own low-privilege client via POST /oauth/register
-	// (RFC 7591 protected registration) and the super secret is discarded
-	// from memory. Must run before NewHAClient, which captures the
-	// credentials from config.
+	if id, secret := os.Getenv("HASKINPROXY_CLIENT_ID"), os.Getenv("HASKINPROXY_CLIENT_SECRET"); id != "" || secret != "" {
+		if id == "" || secret == "" {
+			log.Fatal("HASKINPROXY_CLIENT_ID and HASKINPROXY_CLIENT_SECRET must be supplied together")
+		}
+		config.AppConfig.Upstream.ClientID, config.AppConfig.Upstream.ClientSecret = id, secret
+	}
+	// Resolve credentials before NewHAClient captures them.
 	resolveUpstreamCredentials(cfgPath)
 
 	// 2. Init components
@@ -76,15 +77,7 @@ func configPath() (string, error) {
 	return filepath.Join(filepath.Dir(exe), configFileName), nil
 }
 
-// resolveUpstreamCredentials implements the startup credential resolution
-// for the upstream (Armorial) client credentials: when they turn out to be
-// Armorial's built-in super client, they are exchanged for this service's
-// own low-privilege client via POST /oauth/register (RFC 7591 protected
-// registration) and the super secret is discarded from memory; credentials
-// that are already a per-service client are verified and reused unchanged
-// (idempotent path — no exchange, no write-back). Any failure aborts
-// startup: super credentials must never reach business requests, and there
-// is no fallback to running with unverified credentials.
+// resolveUpstreamCredentials exchanges bootstrap credentials before runtime use.
 func resolveUpstreamCredentials(cfgPath string) {
 	up := &config.AppConfig.Upstream
 	if up.ClientID == "" || up.ClientSecret == "" {
@@ -97,25 +90,11 @@ func resolveUpstreamCredentials(cfgPath string) {
 	baseURL := strings.TrimRight(up.BaseURL, "/")
 	superID, superSecret := up.ClientID, up.ClientSecret
 
-	// The register endpoint only accepts presence-registered service
-	// names, so the bonjour handshake goes first. It is a plain request:
-	// no token may be attached before the credentials are resolved (the
-	// super secret is used for the exchange call only). announcePresence
-	// re-upserts the record asynchronously.
-	if config.AppConfig.Presence.Enabled {
-		if err := hrpauth.RegisterPresencePlain(baseURL, hrpauth.PresenceRequest{
-			Name:       serviceName,
-			TTLSeconds: config.AppConfig.Presence.TTLSeconds,
-			Scope: &hrpauth.PresenceScope{
-				Name:          "haskinproxy",
-				FrontendAreas: []string{"webui-dash"},
-			},
-		}, nil); err != nil {
-			log.Printf("Presence: bootstrap registration failed: %v (a super-credential exchange will be rejected until presence succeeds)", err)
-		}
+	scopes := []string{"ops.users.read"}
+	if config.AppConfig.SDK.Enabled {
+		scopes = append(scopes, "ops.sdk.write")
 	}
-
-	res, err := hrpauth.ResolveServiceCredentials(baseURL, serviceName, superID, superSecret, nil)
+	res, err := hrpauth.ResolveServiceCredentials(baseURL, serviceName, superID, superSecret, nil, scopes...)
 	if err != nil {
 		log.Fatalf("credential resolution failed (refusing to start with unverified or super credentials): %v", err)
 	}
@@ -128,23 +107,18 @@ func resolveUpstreamCredentials(cfgPath string) {
 	}
 }
 
-// applyResolvedCredentialsToConfigFile attempts the atomic config-file
-// write-back after a successful exchange. Entrypoint-rendered deployments
-// (CONFIG_TEMPLATE/RENDERED_CONFIG) are only warned about; a failed
-// write-back is not fatal — the service keeps running with the in-memory
-// credentials and the next startup exchanges again (the secret is stable
-// server-side via Armorial get-or-create).
+// applyResolvedCredentialsToConfigFile only changes a matching local YAML pair.
 func applyResolvedCredentialsToConfigFile(cfgPath, superID, superSecret string, res *hrpauth.Resolution) {
-	if config.IsRenderedDeployment() {
-		log.Printf("WARN: config file is entrypoint-rendered (CONFIG_TEMPLATE/RENDERED_CONFIG); per-service credentials were NOT written back — set upstream.client_id/client_secret on the template/environment side instead; this deployment will exchange again on every start")
+	if config.IsRenderedDeployment() || os.Getenv("HASKINPROXY_CLIENT_SECRET") != "" {
+		log.Printf("credentials: replace the deployment bootstrap input with the dedicated %q credential before restarting", res.ClientID)
 		return
 	}
 	n, err := config.RewriteClientCredentials(cfgPath, superID, superSecret, res.ClientID, res.ClientSecret, []string{"upstream"})
 	if err != nil {
-		log.Printf("ERROR: config file could not be rewritten with the per-service credentials (the service keeps running with the in-memory credentials): %v — next startup will perform the exchange again", err)
+		log.Printf("ERROR: config file could not be rewritten with the per-service credentials (the service keeps running with the in-memory credentials): %v; inject the dedicated credential before restarting", err)
 		return
 	}
-	log.Printf("credentials: config file rewritten with per-service client %q (sections replaced=%d, previous content kept at %s.bak)", res.ClientID, n, cfgPath)
+	log.Printf("credentials: config file rewritten with per-service client %q (sections replaced=%d)", res.ClientID, n)
 }
 
 // announcePresence performs the presence (bonjour) handshake with
