@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Trans } from 'react-i18next';
+import { useMatch } from 'react-router-dom';
 import {
   Box,
   Button,
@@ -29,6 +30,7 @@ import { useSdkTranslation } from '../hooks/useSdkTranslation';
 const BACKEND_URL = typeof window !== 'undefined' ? window.__BACKEND_URL__ : '';
 
 export default function CSLSetup() {
+  const standalone = useMatch('/customskinloader');
   const { t } = useSdkTranslation();
   const [root, setRoot] = useState(() => {
     const base = (BACKEND_URL || '').replace(/\/+$/, '');
@@ -56,9 +58,11 @@ export default function CSLSetup() {
 
   return (
     <Box sx={{ maxWidth: 720, mx: 'auto', p: 3 }}>
-      <Typography variant="h5" component="h1" sx={{ mb: 2 }}>
-        {t('title')}
-      </Typography>
+      {standalone && (
+        <Typography variant="h5" component="h1" sx={{ mb: 2 }}>
+          {t('title')}
+        </Typography>
+      )}
 
       <Card sx={{ mb: 3 }}>
         <CardContent>
